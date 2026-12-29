@@ -117,20 +117,24 @@ details p,.answers details p{padding:0 2em 1.8em 0;font-size:clamp(1rem,1.21vw,1
 .answers summary{font-family:Arial,sans-serif;font-size:clamp(1.1rem,1.39vw,1.44rem);letter-spacing:-.015em}
 .contact{position:relative}
 .contact:before{opacity:.5;width:65%;top:-4%;right:-7%;height:112%}
-.contact-layout{padding-block:var(--space);grid-template-columns:1.09fr .91fr;row-gap:2rem;align-items:start}
-.contact-layout p{color:#c7d7e9;max-width:49ch}
-.contact-methods{grid-column:2;grid-row:1/3;align-self:center}
-.contact-method+.contact-method{border-top:1px solid var(--darkline);padding-top:1.1rem;margin-top:1.7rem}
-.contact-method a{font-size:clamp(1rem,1.29vw,1.31rem)}
+.contact-layout{padding-block:clamp(3.5rem,5.6vw,7.5rem);grid-template-columns:1fr auto;row-gap:clamp(2rem,3vw,3.8rem);column-gap:5%;align-items:center}
+.contact-layout p{color:#c7d7e9;max-width:67ch}
+.contact-methods{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8%;border-top:1px solid var(--darkline);padding-top:clamp(2rem,3vw,3.8rem);position:relative}
+.contact-methods:before{content:"";position:absolute;inset:clamp(2rem,3vw,3.8rem) auto 0 50%;width:1px;background:var(--darkline)}
+.contact-method{display:flex;flex-direction:column;align-items:flex-start}
+.contact-method h3{font:400 clamp(1.43rem,2.1vw,2.35rem)/1.23 Mont,Arial,sans-serif;letter-spacing:-.03em}
+.contact-method p{margin:.65rem 0 1.35rem;max-width:41ch;line-height:1.55;font-size:clamp(1rem,1.22vw,1.26rem)}
+#contact-email{white-space:nowrap;user-select:all;-webkit-user-select:all;color:var(--ice);font-weight:600;cursor:text}
+.contact-method .primary{font-size:clamp(1rem,1.29vw,1.31rem);width:min(100%,17em);margin-top:auto;padding-inline:.85em}
 .contact-method svg{flex:none}
-.contact-method p{margin:.65rem 0 0;max-width:40ch;line-height:1.5;font-size:clamp(1rem,1.15vw,1.2rem)}
-.form-link{display:inline-flex;align-items:center;gap:.45em;font-weight:600;min-height:44px;color:var(--ice)}
-.form-link:hover{color:white}
-.form-link+p{margin-top:.2rem}
-.direct{display:grid;gap:.72rem;justify-content:start}
+.check-symbol,.is-copied .copy-symbol{display:none}
+.is-copied .check-symbol{display:inline}
+.copy-status{font-size:1rem;color:var(--ice)}
+.copy-status:not(:empty){margin-top:.75rem}
+.copy-status.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.direct{grid-area:1/2;display:grid;gap:.45rem;justify-items:end}
 .direct p{font-size:var(--label);margin:0}
-.direct a{font-size:clamp(1.64rem,2.35vw,2.7rem);width:fit-content}
-.direct .mail{font-size:clamp(1.35rem,1.8vw,2rem);color:var(--ice)}
+.direct a{font-size:clamp(1.5rem,2.35vw,2.7rem);width:fit-content;white-space:nowrap}
 footer{border-top:1px solid var(--darkline);padding:1.8rem 0;color:var(--light);font-size:var(--label);gap:1rem}
 footer .wordmark{font-size:clamp(.94rem,1.24vw,1.28rem);color:white}
 dialog{border:none;padding:0;color:var(--text);border-radius:18px;max-height:92svh;max-width:94vw;box-shadow:0 22px 75px #020e1e66}
@@ -154,7 +158,7 @@ html:has(dialog[open]){overflow:hidden}
  .intro .actions{gap:1.3vw}
  .actions .primary{padding-inline:1.2em}
  .case-layout,.work-layout,.price-layout{gap:5%}
- .contact-layout{column-gap:5%;grid-template-columns:1fr 1fr}
+ .contact-methods{gap:6%}
  .sheets{gap:1rem}
 }
 @media(min-width:781px) and (max-height:850px) and (min-aspect-ratio: 8/5){
@@ -209,14 +213,15 @@ html:has(dialog[open]){overflow:hidden}
  .overline+h2{margin-top:.7em}
  .case-copy small{max-width:none}
  .outline{margin-top:1.5rem}
- .contact-layout{padding-block:3.1rem;gap:1.6rem}
+ .contact-layout{padding-block:2.6rem;gap:1.5rem}
  .contact-intro p{margin-top:1rem}
- .contact-methods{grid-column:auto;grid-row:auto}
- .contact-method+.contact-method{padding-top:.75rem;margin-top:1.15rem}
- .contact-method p{max-width:40ch}
- .direct{border-top:1px solid var(--darkline);padding-top:1.5rem}
+ .contact-methods{grid-template-columns:1fr;gap:1.5rem;padding-top:1.5rem}
+ .contact-methods:before{display:none}
+ .contact-method+.contact-method,.direct{border-top:1px solid var(--darkline);padding-top:1.5rem}
+ .contact-method p{margin:.5rem 0 1rem}
+ .contact-method .primary{width:100%}
  .contact:before{width:117%;height:68%;top:42%;opacity:.4}
- .direct{gap:.7rem}
+ .direct{grid-area:auto;justify-items:start;gap:.45rem}
  .direct p{margin-top:0}
  footer{display:grid;grid-template-columns:1fr auto;gap:.4rem;padding:1.1rem 0 1.6rem}
  footer .wordmark{font-size:.88rem}
@@ -230,7 +235,6 @@ html:has(dialog[open]){overflow:hidden}
 @media(max-width:460px){
  .hero .actions .underline{display:none}
  .hero .primary{width:100%}
- .contact .primary{width:100%}
  .viewer{margin-top:1.3rem}
  .stages{font-size:1rem}
  .sheets{gap:.9rem;font-size:.9rem}

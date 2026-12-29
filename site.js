@@ -187,3 +187,49 @@ $$('dialog').forEach(box=>box.addEventListener('click',event=>{
   const r=box.getBoundingClientRect();
   if(event.clientX<r.left || event.clientX>r.right || event.clientY<r.top || event.clientY>r.bottom)box.close();
 }));
+
+// Copy the visible address without launching an external mail handler.
+const copyEmail = $('#copy-email');
+const contactEmail = $('#contact-email');
+const copyStatus = $('.copy-status');
+const copyLabel = copyEmail.querySelector('span');
+const originalLabel = copyLabel.textContent;
+let copyTimeout;
+copyEmail.hidden = false;
+function resetEmailButton(){
+  copyLabel.textContent = originalLabel;
+  copyEmail.classList.remove('is-copied');
+  copyStatus.textContent = '';
+  copyStatus.classList.remove('sr-only');
+}
+copyEmail.addEventListener('click',async()=>{
+  clearTimeout(copyTimeout);
+  resetEmailButton();
+  const address = contactEmail.textContent.trim();
+  try {
+    await navigator.clipboard.writeText(address);
+  } catch {
+    // Embedded previews and some browsers restrict clipboard access.
+    const selection = window.getSelection();
+    if (selection) {
+      const range = document.createRange();
+      range.selectNodeContents(contactEmail);
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    let copied = false;
+    try {
+      copied = selection?.toString() === address && document.execCommand('copy');
+    } catch { /* Leave the address selected for manual copying. */ }
+    if (!copied) {
+      copyStatus.textContent = 'Скопируйте адрес вручную и вставьте его в поле «Кому» в своей почте.';
+      return;
+    }
+    selection.removeAllRanges();
+  }
+  copyEmail.classList.add('is-copied');
+  copyLabel.textContent = 'Адрес скопирован';
+  copyStatus.classList.add('sr-only');
+  copyStatus.textContent = 'Адрес ' + address + ' скопирован';
+  copyTimeout = setTimeout(resetEmailButton,3200);
+});

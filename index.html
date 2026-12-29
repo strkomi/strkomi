@@ -26,7 +26,7 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Сантехрешения", "legalName": "ООО «Сантехрешения»", "url": "https://strkomi.ru/", "email": "post@strkomi.ru", "telephone": "+79121450717", "areaServed": {"@type": "City", "name": "Сыктывкар"}}</script>
   <noscript>
     <style>
-      .views,.burger,.pin,.callout,[data-jump],button[data-open],.sheets,.magnify{display:none!important}
+      .views,.burger,.pin,.callout,[data-jump],.sheets,.magnify{display:none!important}
       #zoom{cursor:default;pointer-events:none}
     </style>
   </noscript>
@@ -65,7 +65,7 @@
     <h1 id="heading">Проектируем и&nbsp;монтируем<br> инженерные системы<br> частных домов</h1>
     <p>Отопление, водоснабжение, канализация и&nbsp;автоматика. Разработаем 3D-проект, поставим оборудование и&nbsp;запустим&nbsp;системы.</p>
     <div class="actions">
-     <a class="primary start" href="#contacts" data-open>Отправить план дома</a>
+     <a class="primary" href="#contacts">Отправить план дома</a>
      <a class="underline" href="#project">Об этом проекте</a>
     </div>
    </div>
@@ -173,7 +173,7 @@
   <div>
    <div class="overline">Стоимость</div>
    <h2 id="price-title">Сколько всё обойдётся с&nbsp;материалами и&nbsp;монтажом?</h2>
-   <button class="underline" data-open>Как обсудить бюджет</button>
+   <a class="underline" href="#contacts">Обсудить бюджет</a>
   </div>
   <div class="answers">
    <p>Даже в двух домах одинаковой площади отопление может стоить по-разному. В одном хватит тёплого пола, в другом понадобятся ещё и радиаторы. Влияют остекление, утепление, число санузлов и то, как вы хотите управлять отоплением.</p>
@@ -197,19 +197,31 @@
 <section class="contact" id="contacts" aria-labelledby="contact-title">
  <div class="wrap">
   <div class="contact-layout">
-   <div>
+   <div class="contact-intro">
     <div class="overline">Контакты</div>
     <h2 id="contact-title">Пришлите план дома</h2>
-    <p>Подойдёт чертёж, PDF или фото планировки. Напишите, где строите дом, какая у него площадь и на каком этапе стройка.</p>
-    <div class="actions">
-     <button class="primary start" data-open>Отправить план дома</button>
-     <a class="underline" href="https://forms.yandex.ru/cloud/69bd1d9be010db66c3cb6825/" target="_blank" rel="noopener noreferrer">Оставить заявку</a>
+    <p>Напишите, где строите дом, какая у него площадь и на каком этапе стройка. Если уже определились с бюджетом на проект, материалы и монтаж, укажите его.</p>
+   </div>
+   <div class="contact-methods">
+    <div class="contact-method">
+     <a class="primary" href="mailto:post@strkomi.ru" aria-describedby="email-hint">
+      <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="M3 6l9 7 9-7"/></svg>
+      Написать на почту
+     </a>
+     <p id="email-hint">Прикрепите PDF или фото планировки к&nbsp;письму.</p>
+    </div>
+    <div class="contact-method">
+     <a class="form-link" href="https://forms.yandex.ru/cloud/69bd1d9be010db66c3cb6825/" target="_blank" rel="noopener noreferrer" aria-describedby="form-hint">
+      Открыть Яндекс Форму
+      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 19 5M6 5h13v13"/></svg>
+     </a>
+     <p id="form-hint">В поле «Что нужно сделать» опишите задачу. Туда же можно вставить ссылку на план.</p>
     </div>
    </div>
    <div class="direct">
-    <p>Сыктывкар, Республика Коми</p>
     <a href="tel:+79121450717">+7 912 145-07-17</a>
     <a class="mail" href="mailto:post@strkomi.ru">post@strkomi.ru</a>
+    <p>Сыктывкар, Республика Коми</p>
    </div>
   </div>
   <footer>
@@ -224,20 +236,6 @@
  <div class="light-tools"><span id="sheet-title"></span><button data-close aria-label="Закрыть чертёж">×</button></div>
  <div class="paper"><img id="full-sheet" alt=""></div>
  <div class="light-tools"><button data-sheet-step="-1">Предыдущий</button><button id="scale">Увеличить</button><button data-sheet-step="1">Следующий</button></div>
-</dialog>
-<dialog id="brief" aria-labelledby="brief-title">
- <button class="x" data-close aria-label="Закрыть">×</button>
- <div class="overline">Обсудить дом</div>
- <h2 id="brief-title">С чего начать</h2>
- <p>Приложите к сообщению план или фото дома. Расскажите, какие системы нужны и какой бюджет вы планируете на весь комплекс работ.</p>
- <label for="message">Текст для первого сообщения</label>
- <textarea class="ym-disable-keys" id="message" rows="5">Здравствуйте! Хочу обсудить проект, материалы и монтаж. Строю дом в [населённый пункт], [площадь] м². Стены из [материал]. Сейчас [этап стройки]. Нужны [системы]. Планирую уложиться в [бюджет].</textarea>
- <div class="copy-row"><button id="copy" class="underline">Скопировать текст</button><span id="copied" role="status"></span></div>
- <div class="send-options">
-  <a class="primary mail" href="mailto:post@strkomi.ru">Написать на почту</a>
-  <a class="underline" href="https://forms.yandex.ru/cloud/69bd1d9be010db66c3cb6825/" target="_blank" rel="noopener noreferrer">Оставить заявку</a>
- </div>
- <p class="fineprint">Прикрепите план к письму на <strong>post@strkomi.ru</strong>. В Яндекс Форме можно вставить ссылку на план в поле «Что нужно сделать».</p>
 </dialog>
 </body>
 </html>

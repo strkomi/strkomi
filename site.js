@@ -181,31 +181,6 @@ gallery.addEventListener('keydown',e=>{
     changeSheet(sheetIndex+(e.key==='ArrowLeft'?-1:1));
   }
 });
-const brief=$('#brief');
-const message=$('#message');
-// Keep the visitor's message out of tracked link addresses.
-const mailButton=$('#brief .mail');
-mailButton.addEventListener('click',event=>{
-  event.preventDefault();
-  window.location.href=mailButton.getAttribute('href')+'?subject='+encodeURIComponent('Инженерные системы частного дома')+'&body='+encodeURIComponent(message.value);
-});
-function clearCopyNotice(){ $('#copied').textContent=''; }
-message.addEventListener('input',clearCopyNotice);
-$$('[data-open]').forEach(b=>b.onclick=e=>{
-  e.preventDefault();
-  clearCopyNotice();
-  brief.showModal();
-});
-$('#copy').onclick=async()=>{
-  try{
-    await navigator.clipboard.writeText(message.value);
-    $('#copied').textContent='Текст скопирован';
-  }catch{
-    message.focus();
-    message.select();
-    $('#copied').textContent='Текст выделен. Выберите «Копировать».';
-  }
-};
 $$('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $$('dialog').forEach(box=>box.addEventListener('click',event=>{
   if(event.target!==box)return;
